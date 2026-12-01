@@ -37,6 +37,7 @@
         <nav class="main-nav" aria-label="Main">
           <ul>
             <li><a href="../index.html">Home</a></li>
+            <li><a href="../comparing.html">Comparisons</a></li>
             <li><a href="trends.html">Trends</a></li>
             <li><a href="energy.html">Energy</a></li>
             <li><a href="europe.html">Europe</a></li>
@@ -372,53 +373,39 @@
       svg.selectAll('rect').data(cells).enter().append('rect')
         .attr('x', function (_, i) { return (i % cols) * (size + gap); })
         .attr('y', function (_, i) { return Math.floor(i / cols) * (size + gap); })
-        .attr('width', size).attr('height', size).attr('rx', 2)
-        .attr('fill', function (d) { return d.color; });
-      var leg = svg.append('g').attr('transform', 'translate(' + (cols * (size + gap) + 16) + ',4)');
+        .attr('width', size).attr('height', size)
+        .attr('fill', function (d) { return d.color; }).attr('rx', 2);
+      var legend = svg.append('g').attr('transform', 'translate(' + (cols * (size + gap) + 12) + ',4)');
       order.forEach(function (g, i) {
-        var row = leg.append('g').attr('transform', 'translate(0,' + (i * 18) + ')');
-        row.append('rect').attr('width', 12).attr('height', 12).attr('rx', 2).attr('fill', g.color);
-        row.append('text').attr('x', 18).attr('y', 10).attr('fill', c.heading).attr('font-size', 12)
-          .text(g.name + ' ' + g.pct + '%');
+        legend.append('rect').attr('x', 0).attr('y', i * 18).attr('width', 12).attr('height', 12).attr('fill', g.color).attr('rx', 2);
+        legend.append('text').attr('x', 18).attr('y', i * 18 + 10).attr('fill', c.heading).attr('font-size', 11).text(g.name + ' ' + g.pct + '%');
       });
     }
 
-    /* 6 CIRCLE PACK */
+    /* 6 CIRCLE PACKING */
     function chart6() {
       var el = clear('c6'); if (!el || !window.d3) return;
       var c = colors();
-      var topSrc = ['Nuclear', 'Hydropower', 'Wind', 'Solar', 'Gas', 'Coal'];
-      var picked = ['Germany', 'France', 'United Kingdom', 'Spain', 'Norway', 'Poland'];
-      var rootData = {
-        name: 'sample',
-        children: mix2024.filter(function (d) { return picked.indexOf(d.country) >= 0; }).map(function (d) {
-          return {
-            name: d.country,
-            children: topSrc.map(function (k) {
-              return { name: k, value: Math.max(0.01, d[k] || 0) };
-            }).filter(function (x) { return x.value > 2; })
-          };
-        })
-      };
-      var w = Math.min(560, el.clientWidth || 560);
-      var root = d3.hierarchy(rootData).sum(function (d) { return d.value || 0; }).sort(function (a, b) { return (b.value || 0) - (a.value || 0); });
-      d3.pack().size([w, w]).padding(4)(root);
-      var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + w + ' ' + w);
-      var nodes = root.descendants().filter(function (d) { return d.depth > 0; });
-      svg.selectAll('circle').data(nodes).enter().append('circle')
-        .attr('cx', function (d) { return d.x; }).attr('cy', function (d) { return d.y; })
+      var rootData = { name: 'root', children: mix2024.map(function (d) {
+        return { name: d.country, children: sources.map(function (k) { return { name: k, value: d[k] || 0 }; }).filter(function (x) { return x.value > 0; }) };
+      }) };
+      var m = { t: 4, r: 4, b: 4, l: 4 };
+      var size = Math.min(700, Math.max(320, (el.clientWidth || 600)));
+      var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + size + ' ' + size);
+      var pack = d3.pack().size([size, size]).padding(3);
+      var root = d3.hierarchy(rootData).sum(function (d) { return d.value || 0; });
+      pack(root);
+      var node = svg.selectAll('g').data(root.descendants().slice(1)).enter().append('g')
+        .attr('transform', function (d) { return 'translate(' + d.x + ',' + d.y + ')'; });
+      node.append('circle')
         .attr('r', function (d) { return d.r; })
-        .attr('fill', function (d) {
-          if (d.depth === 1) return 'rgba(45,212,191,0.1)';
-          return c.sources[d.data.name] || '#64748b';
-        })
-        .attr('stroke', function (d) { return d.depth === 1 ? c.teal : 'rgba(0,0,0,0.15)'; })
+        .attr('fill', function (d) { return d.children ? 'none' : (c.sources[d.data.name] || '#888'); })
+        .attr('stroke', function (d) { return d.children ? c.grid : 'none'; })
         .attr('stroke-width', 1);
-      svg.selectAll('text').data(nodes.filter(function (d) { return d.depth === 1 && d.r > 30; })).enter().append('text')
-        .attr('x', function (d) { return d.x; }).attr('y', function (d) { return d.y; })
+      node.filter(function (d) { return !d.children && d.r > 12; }).append('text')
         .attr('text-anchor', 'middle').attr('dy', '0.35em')
-        .attr('fill', c.heading).attr('font-size', 12).attr('font-weight', 600)
-        .text(function (d) { return d.data.name; });
+        .attr('fill', '#0a1628').attr('font-size', 9).attr('font-weight', 600)
+        .text(function (d) { return d.data.name.slice(0, 3); });
     }
 
     /* 7 DUMBBELL */
@@ -426,49 +413,49 @@
       var el = clear('c7'); if (!el || !window.d3) return;
       var c = colors();
       var data = coalChange.slice().sort(function (a, b) { return b.y2020 - a.y2020; });
-      var m = { t: 8, r: 56, b: 28, l: 110 };
+      var m = { t: 12, r: 40, b: 20, l: 110 };
       var w = Math.max(280, Math.min(720, (el.clientWidth || 720) - m.l - m.r));
-      var h = data.length * 34;
+      var h = data.length * 32;
       var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + (w + m.l + m.r) + ' ' + (h + m.t + m.b));
       var g = svg.append('g').attr('transform', 'translate(' + m.l + ',' + m.t + ')');
-      var y = d3.scaleBand().domain(data.map(function (d) { return d.country; })).range([0, h]).padding(0.35);
-      var x = d3.scaleLinear().domain([0, d3.max(data, function (d) { return Math.max(d.y2020, d.y2024); }) * 1.12]).range([0, w]);
+      var y = d3.scaleBand().domain(data.map(function (d) { return d.country; })).range([0, h]).padding(0.3);
+      var x = d3.scaleLinear().domain([0, d3.max(data, function (d) { return Math.max(d.y2020, d.y2024); }) * 1.1]).range([0, w]);
       g.selectAll('line').data(data).enter().append('line')
         .attr('x1', function (d) { return x(d.y2020); }).attr('x2', function (d) { return x(d.y2024); })
         .attr('y1', function (d) { return y(d.country) + y.bandwidth() / 2; })
         .attr('y2', function (d) { return y(d.country) + y.bandwidth() / 2; })
-        .attr('stroke', c.grid).attr('stroke-width', 4).attr('stroke-linecap', 'round');
-      g.selectAll('circle.a').data(data).enter().append('circle')
-        .attr('cx', function (d) { return x(d.y2020); })
-        .attr('cy', function (d) { return y(d.country) + y.bandwidth() / 2; })
-        .attr('r', 7).attr('fill', c.coral);
-      g.selectAll('circle.b').data(data).enter().append('circle')
-        .attr('cx', function (d) { return x(d.y2024); })
-        .attr('cy', function (d) { return y(d.country) + y.bandwidth() / 2; })
-        .attr('r', 7).attr('fill', c.teal);
+        .attr('stroke', c.grid).attr('stroke-width', 2);
+      g.selectAll('circle.y2020').data(data).enter().append('circle')
+        .attr('cx', function (d) { return x(d.y2020); }).attr('cy', function (d) { return y(d.country) + y.bandwidth() / 2; })
+        .attr('r', 5).attr('fill', c.coral);
+      g.selectAll('circle.y2024').data(data).enter().append('circle')
+        .attr('cx', function (d) { return x(d.y2024); }).attr('cy', function (d) { return y(d.country) + y.bandwidth() / 2; })
+        .attr('r', 5).attr('fill', c.teal);
       g.append('g').call(d3.axisLeft(y).tickSize(0)).selectAll('text').attr('fill', c.heading).attr('font-size', 12);
       g.select('.domain').remove();
-      g.append('g').attr('transform', 'translate(0,' + h + ')').call(d3.axisBottom(x).ticks(5))
-        .selectAll('text').attr('fill', c.text).attr('font-size', 11);
     }
 
-    /* 8 STACKED absolute */
+    /* 8 STACKED ABSOLUTE */
     function chart8() {
       var el = clear('c8'); if (!el || !window.d3) return;
       var c = colors();
       var src = sources.slice();
-      var data = mix2024.slice().sort(function (a, b) { return totalOf(b) - totalOf(a); });
+      var data = mix2024.map(function (d) {
+        var row = { country: d.country };
+        src.forEach(function (k) { row[k] = d[k] || 0; });
+        return row;
+      });
       var stacked = d3.stack().keys(src)(data);
       var m = { t: 8, r: 8, b: 48, l: 48 };
       var w = Math.max(280, Math.min(720, (el.clientWidth || 720) - m.l - m.r));
-      var h = 300;
+      var h = 280;
       var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + (w + m.l + m.r) + ' ' + (h + m.t + m.b));
       var g = svg.append('g').attr('transform', 'translate(' + m.l + ',' + m.t + ')');
       var x = d3.scaleBand().domain(data.map(function (d) { return d.country; })).range([0, w]).padding(0.18);
-      var y = d3.scaleLinear().domain([0, d3.max(data, totalOf) * 1.05]).nice().range([h, 0]);
+      var y = d3.scaleLinear().domain([0, d3.max(data, function (d) { return totalOf(d); }) * 1.05]).nice().range([h, 0]);
       g.append('g').attr('transform', 'translate(0,' + h + ')').call(d3.axisBottom(x))
         .selectAll('text').attr('fill', c.text).attr('font-size', 10).attr('transform', 'rotate(-28)').style('text-anchor', 'end');
-      g.append('g').call(d3.axisLeft(y).ticks(6)).selectAll('text').attr('fill', c.text).attr('font-size', 11);
+      g.append('g').call(d3.axisLeft(y).ticks(5)).selectAll('text').attr('fill', c.text).attr('font-size', 11);
       g.selectAll('g.layer').data(stacked).enter().append('g')
         .attr('fill', function (d) { return c.sources[d.key] || '#888'; })
         .selectAll('rect').data(function (d) { return d; }).enter().append('rect')
@@ -483,35 +470,23 @@
       var el = clear('c9'); if (!el || !window.d3) return;
       var c = colors();
       var uk = mix2024.find(function (d) { return d.country === 'United Kingdom'; });
-      var parts = ['Wind', 'Gas', 'Nuclear', 'Bioenergy', 'Solar', 'Oil', 'Hydropower', 'Coal']
-        .map(function (k) { return { name: k, value: uk[k] || 0 }; })
-        .filter(function (d) { return d.value > 0.4; });
-      var w = 340, h = 300, r = 120;
-      var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + w + ' ' + (h + 90));
-      var g = svg.append('g').attr('transform', 'translate(' + w / 2 + ',' + (h / 2) + ')');
+      var data = sources.map(function (k) { return { name: k, value: uk[k] || 0 }; }).filter(function (d) { return d.value > 0; });
+      var size = 280, radius = size / 2 - 10;
+      var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + (size + 140) + ' ' + size);
+      var g = svg.append('g').attr('transform', 'translate(' + size / 2 + ',' + size / 2 + ')');
       var pie = d3.pie().value(function (d) { return d.value; }).sort(null);
-      var arc = d3.arc().innerRadius(0).outerRadius(r);
-      g.selectAll('path').data(pie(parts)).enter().append('path')
-        .attr('d', arc)
-        .attr('fill', function (d) { return c.sources[d.data.name] || '#888'; })
-        .attr('stroke', (root.getAttribute('data-theme') || 'dark') === 'dark' ? '#0a1628' : '#fff')
-        .attr('stroke-width', 2);
-      var legend = svg.append('g').attr('transform', 'translate(16,' + (h + 8) + ')');
-      parts.forEach(function (p, i) {
-        var row = legend.append('g').attr('transform', 'translate(' + (i % 4) * 80 + ',' + Math.floor(i / 4) * 18 + ')');
-        row.append('rect').attr('width', 11).attr('height', 11).attr('rx', 2).attr('fill', c.sources[p.name]);
-        row.append('text').attr('x', 16).attr('y', 10).attr('fill', c.text).attr('font-size', 11)
-          .text(p.name + ' ' + p.value.toFixed(0));
+      var arc = d3.arc().innerRadius(0).outerRadius(radius);
+      g.selectAll('path').data(pie(data)).enter().append('path')
+        .attr('d', arc).attr('fill', function (d) { return c.sources[d.data.name] || '#888'; })
+        .attr('stroke', '#0a1628').attr('stroke-width', 1);
+      var legend = svg.append('g').attr('transform', 'translate(' + (size + 8) + ',20)');
+      data.forEach(function (d, i) {
+        legend.append('rect').attr('x', 0).attr('y', i * 18).attr('width', 12).attr('height', 12).attr('fill', c.sources[d.name] || '#888').attr('rx', 2);
+        legend.append('text').attr('x', 18).attr('y', i * 18 + 10).attr('fill', c.heading).attr('font-size', 11).text(d.name + ' ' + d.value.toFixed(1));
       });
     }
 
     function drawAll() {
-      if (!window.d3) {
-        document.querySelectorAll('.d3-host').forEach(function (el) {
-          el.innerHTML = '<p class="chart-error">D3 failed to load. Check network / CDN.</p>';
-        });
-        return;
-      }
       safe(chart1, 'c1');
       safe(chart2, 'c2');
       safe(chart3, 'c3');
@@ -522,16 +497,8 @@
       safe(chart8, 'c8');
       safe(chart9, 'c9');
     }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', drawAll);
-    } else {
-      drawAll();
-    }
-    window.addEventListener('resize', function () {
-      clearTimeout(window.__chartsResize);
-      window.__chartsResize = setTimeout(drawAll, 150);
-    });
+    drawAll();
+    window.addEventListener('resize', drawAll);
   })();
   </script>
 </body>
