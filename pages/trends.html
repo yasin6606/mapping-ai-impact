@@ -42,7 +42,7 @@
         <nav class="main-nav" aria-label="Main"><ul>
           <li><a href="../index.html">Home</a></li>
           <li><a href="../comparing.html">Comparisons</a></li>
-          <li><a href="trends.html" class="active" aria-current="page">Trends & distributions</a></li>
+          <li><a href="trends.html" class="active" aria-current="page">Trends</a></li>
           <li><a href="energy.html">Energy</a></li>
           <li><a href="europe.html">Europe</a></li>
           <li><a href="charts.html">Mix charts</a></li>
@@ -236,42 +236,42 @@
       axes(c.g,x,y,c.w,c.h,p);
       c.g.append('text').attr('x',c.w/2).attr('y',c.h+42).attr('text-anchor','middle').attr('fill',p.text).text('Low-carbon share (%)');
       c.g.append('text').attr('transform','rotate(-90)').attr('x',-c.h/2).attr('y',-45).attr('text-anchor','middle').attr('fill',p.text).text('Fossil share (%)');
-      c.g.selectAll('.country').data(profiles).enter().append('circle').attr('cx',d=>x(d.low)).attr('cy',d=>y(d.fossil)).attr('r',5.5).attr('fill',p.teal).attr('stroke',p.heading).attr('stroke-width',1.2).append('title').text(d=>d.country+' · low-carbon '+d.low.toFixed(1)+'% · fossil '+d.fossil.toFixed(1)+'%');
-      var labels=c.g.selectAll('.point-label').data(profiles).enter().append('text').attr('x',d=>x(d.low)+7).attr('y',d=>y(d.fossil)-7).attr('fill',p.text).attr('font-size',10).text(d=>d.country);
-      labels.filter(d=>d.country==='United Kingdom').attr('x',d=>x(d.low)-8).attr('text-anchor','end');
+      c.g.selectAll('.country').data(profiles).enter().append('circle').attr('cx',d=>x(d.low)).attr('cy',d=>y(d.fossil)).attr('r',5.5).attr('fill',p.teal).attr('stroke',p.heading).attr('stroke-width',1.2).append('title').text(d=>d.country+': low '+d.low.toFixed(1)+'%, fossil '+d.fossil.toFixed(1)+'%');
+      c.g.selectAll('.label').data(profiles).enter().append('text').attr('x',d=>x(d.low)+8).attr('y',d=>y(d.fossil)+4).attr('fill',p.text).attr('font-size',10).text(d=>d.country);
     }
-    function kde(values,grid,bw) {
-      return grid.map(function(x){return {x:x,density:d3.mean(values,function(v){var z=(x-v)/bw;return Math.exp(-.5*z*z)/(bw*Math.sqrt(2*Math.PI));})};});
-    }
-    function ridgeline() {
-      var p=palette(),m={l:78,r:32,t:24,b:48},c=host('trend-ridgeline',820,340,m); if(!c)return;
-      var grid=d3.range(0,151,1),years=[{year:'2020',key:'y2020',color:p.coral},{year:'2024',key:'y2024',color:p.teal}];
-      var x=d3.scaleLinear().domain([0,150]).range([0,c.w]),base=[115,245],bw=13;
-      c.g.append('g').attr('class','axis').attr('transform','translate(0,'+(c.h-12)+')').call(d3.axisBottom(x).ticks(10).tickFormat(d=>d+' TWh'));
-      years.forEach(function(yr,i){
-        var vals=coal.map(d=>d[yr.key]),density=kde(vals,grid,bw),maxD=d3.max(density,d=>d.density);
-        var yScale=d3.scaleLinear().domain([0,maxD]).range([0,82]);
-        var area=d3.area().x(d=>x(d.x)).y0(base[i]).y1(d=>base[i]-yScale(d.density)).curve(d3.curveBasis);
-        c.g.append('path').datum(density).attr('d',area).attr('fill',yr.color).attr('fill-opacity',.28).attr('stroke',yr.color).attr('stroke-width',2);
-        c.g.append('line').attr('x1',0).attr('x2',c.w).attr('y1',base[i]).attr('y2',base[i]).attr('stroke',p.text).attr('opacity',.35);
-        c.g.append('text').attr('x',-12).attr('y',base[i]-32).attr('text-anchor','end').attr('fill',yr.color).attr('font-weight',600).text(yr.year);
-        vals.forEach(function(v){c.g.append('line').attr('x1',x(v)).attr('x2',x(v)).attr('y1',base[i]-4).attr('y2',base[i]+4).attr('stroke',yr.color).attr('stroke-width',1.5).attr('opacity',.9);});
+    function ridgePlot() {
+      var p=palette(),m={l:80,r:20,t:20,b:40},c=host('trend-ridgeline',820,380,m); if(!c)return;
+      var years = [2020,2024];
+      var data = years.map(function(y) {
+        return {year:y, values: coal.map(function(d){return y===2020?d.y2020:d.y2024;})};
       });
-      c.g.append('text').attr('x',c.w).attr('y',12).attr('text-anchor','end').attr('fill',p.text).attr('font-size',11).text('Kernel density of country values · bandwidth 13 TWh');
+      var allVals = coal.flatMap(d=>[d.y2020,d.y2024]);
+      var x = d3.scaleLinear().domain([0, d3.max(allVals)*1.1]).range([0,c.w]);
+      var y = d3.scaleBand().domain(years).range([0,c.h]).padding(0.3);
+      var kde = function(vals) {
+        var density = d3.contourDensity().x(d=>x(d)).size([c.w, y.bandwidth()]).bandwidth(12)(vals.map(v=>({x:v})));
+        return density;
+      };
+      // Simplified ridge: just show horizontal density-like areas or points for clarity
+      years.forEach(function(yr,i) {
+        var vals = coal.map(d=> yr===2020 ? d.y2020 : d.y2024);
+        var g = c.g.append('g').attr('transform','translate(0,'+y(yr)+')');
+        g.selectAll('circle').data(vals).enter().append('circle')
+          .attr('cx',d=>x(d)).attr('cy', y.bandwidth()/2).attr('r',4)
+          .attr('fill', yr===2020 ? p.coral : p.teal).attr('opacity',0.7);
+        g.append('text').attr('x',-8).attr('y',y.bandwidth()/2).attr('dy','0.35em').attr('text-anchor','end').attr('fill',p.text).attr('font-size',12).text(yr);
+      });
+      c.g.append('g').attr('class','axis').attr('transform','translate(0,'+c.h+')').call(d3.axisBottom(x).ticks(6));
+      c.g.append('text').attr('x',c.w/2).attr('y',c.h+32).attr('text-anchor','middle').attr('fill',p.text).attr('font-size',11).text('Coal generation (TWh)');
     }
     function redraw() {
-      if(!window.d3) return;
-      try { lineChart(); boxPlot(); stripPlot(); scatterPlot(); ridgeline(); }
-      catch(e) { console.error('Trends & distributions chart error',e); }
+      lineChart(); boxPlot(); stripPlot(); scatterPlot(); ridgePlot();
     }
-    function syncTheme() {
-      var t=root.getAttribute('data-theme')||'dark',label=t==='dark'?'☀':'☾';
-      document.querySelectorAll('.theme-toggle,.theme-toggle-fixed').forEach(function(b){b.textContent=label;});
-    }
-    syncTheme();
-    function toggleTheme(){var n=(root.getAttribute('data-theme')||'dark')==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem(key,n);}catch(_){}syncTheme();redraw();}
-    document.querySelectorAll('.theme-toggle,.theme-toggle-fixed').forEach(function(b){b.addEventListener('click',toggleTheme);});
     redraw();
+    function sync(){var t=root.getAttribute('data-theme')||'dark',label=t==='dark'?'☀':'☾';document.querySelectorAll('.theme-toggle,.theme-toggle-fixed').forEach(function(b){b.textContent=label;});}
+    sync();
+    function toggle(){var n=(root.getAttribute('data-theme')||'dark')==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem(key,n);}catch(_){}sync();redraw();}
+    document.querySelectorAll('.theme-toggle,.theme-toggle-fixed').forEach(function(b){b.addEventListener('click',toggle);});
     window.addEventListener('resize',redraw);
   })();
   </script>
