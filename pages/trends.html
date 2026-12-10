@@ -248,17 +248,39 @@
       var allVals = coal.flatMap(d=>[d.y2020,d.y2024]);
       var x = d3.scaleLinear().domain([0, d3.max(allVals)*1.1]).range([0,c.w]);
       var y = d3.scaleBand().domain(years).range([0,c.h]).padding(0.3);
-      var kde = function(vals) {
-        var density = d3.contourDensity().x(d=>x(d)).size([c.w, y.bandwidth()]).bandwidth(12)(vals.map(v=>({x:v})));
-        return density;
+      var bandwidth = 12;
+      var densityAt = function(value, vals) {
+        return vals.reduce(function(sum, sample) {
+          var distance = (value - sample) / bandwidth;
+          return sum + Math.exp(-0.5 * distance * distance);
+        }, 0) / (vals.length * bandwidth * Math.sqrt(2 * Math.PI));
       };
-      // Simplified ridge: just show horizontal density-like areas or points for clarity
-      years.forEach(function(yr,i) {
-        var vals = coal.map(d=> yr===2020 ? d.y2020 : d.y2024);
+      var ridges = data.map(function(d) {
+        var points = d3.range(101).map(function(i) {
+          var value = x.domain()[0] + (x.domain()[1] - x.domain()[0]) * i / 100;
+          return {value:value, density:densityAt(value,d.values)};
+        });
+        return {year:d.year, values:d.values, points:points};
+      });
+      var maxDensity = d3.max(ridges, function(d) {
+        return d3.max(d.points, function(point) { return point.density; });
+      });
+      var ridgeHeight = y.bandwidth() * 0.85;
+      ridges.forEach(function(ridge) {
+        var yr = ridge.year;
         var g = c.g.append('g').attr('transform','translate(0,'+y(yr)+')');
-        g.selectAll('circle').data(vals).enter().append('circle')
-          .attr('cx',d=>x(d)).attr('cy', y.bandwidth()/2).attr('r',4)
-          .attr('fill', yr===2020 ? p.coral : p.teal).attr('opacity',0.7);
+        var color = yr===2020 ? p.coral : p.teal;
+        var area = d3.area()
+          .x(function(d) { return x(d.value); })
+          .y0(y.bandwidth())
+          .y1(function(d) { return y.bandwidth() - d.density / maxDensity * ridgeHeight; })
+          .curve(d3.curveBasis);
+        g.append('path').datum(ridge.points).attr('d',area)
+          .attr('fill',color).attr('fill-opacity',0.24)
+          .attr('stroke',color).attr('stroke-width',2);
+        g.selectAll('circle').data(ridge.values).enter().append('circle')
+          .attr('cx',d=>x(d)).attr('cy',y.bandwidth()).attr('r',2.5)
+          .attr('fill',color).attr('opacity',0.8);
         g.append('text').attr('x',-8).attr('y',y.bandwidth()/2).attr('dy','0.35em').attr('text-anchor','end').attr('fill',p.text).attr('font-size',12).text(yr);
       });
       c.g.append('g').attr('class','axis').attr('transform','translate(0,'+c.h+')').call(d3.axisBottom(x).ticks(6));

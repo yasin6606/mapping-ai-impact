@@ -353,20 +353,25 @@
       var de = mix2024.find(function (d) { return d.country === 'Germany'; });
       var t = totalOf(de);
       var order = [
-        { name: 'Wind', pct: Math.round(de.Wind / t * 100), color: c.sources.Wind },
-        { name: 'Coal', pct: Math.round(de.Coal / t * 100), color: c.sources.Coal },
-        { name: 'Gas', pct: Math.round(de.Gas / t * 100), color: c.sources.Gas },
-        { name: 'Solar', pct: Math.round(de.Solar / t * 100), color: c.sources.Solar },
-        { name: 'Bioenergy', pct: Math.round(de.Bioenergy / t * 100), color: c.sources.Bioenergy },
-        { name: 'Oil', pct: Math.round(de.Oil / t * 100), color: c.sources.Oil },
-        { name: 'Hydro', pct: Math.round(de.Hydropower / t * 100), color: c.sources.Hydropower }
+        { name: 'Wind', value: de.Wind, color: c.sources.Wind },
+        { name: 'Coal', value: de.Coal, color: c.sources.Coal },
+        { name: 'Gas', value: de.Gas, color: c.sources.Gas },
+        { name: 'Solar', value: de.Solar, color: c.sources.Solar },
+        { name: 'Bioenergy', value: de.Bioenergy, color: c.sources.Bioenergy },
+        { name: 'Oil', value: de.Oil, color: c.sources.Oil },
+        { name: 'Hydro', value: de.Hydropower, color: c.sources.Hydropower }
       ];
-      var sum = order.reduce(function (s, g) { return s + g.pct; }, 0);
-      if (sum < 100) order.push({ name: 'Other', pct: 100 - sum, color: c.sources.Other });
+      order = order.filter(function (g) { return g.value > 0; });
+      order.forEach(function (g) {
+        var exact = g.value / t * 100;
+        g.pct = Math.floor(exact);
+        g.remainder = exact - g.pct;
+      });
+      var remaining = 100 - order.reduce(function (s, g) { return s + g.pct; }, 0);
+      order.slice().sort(function (a, b) { return b.remainder - a.remainder; })
+        .slice(0, remaining).forEach(function (g) { g.pct += 1; });
       var cells = [];
       order.forEach(function (g) { for (var i = 0; i < g.pct; i++) cells.push(g); });
-      cells = cells.slice(0, 100);
-      while (cells.length < 100) cells.push({ name: 'Other', color: c.sources.Other });
       var size = 16, gap = 3, cols = 10;
       var svg = d3.select(el).append('svg')
         .attr('viewBox', '0 0 ' + (cols * (size + gap) + 160) + ' ' + (10 * (size + gap) + 8));
