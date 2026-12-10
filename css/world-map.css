@@ -135,8 +135,14 @@
   padding: 1rem 1.2rem;
 }
 .region-info h3 { margin: .25rem 0; }
-.region-info p:last-child { color: var(--text-soft); margin-bottom: 0; }
+.region-info p:not(.eyebrow) { color: var(--text-soft); }
+.region-info .region-summary { color: var(--text); margin: .35rem 0 .9rem; }
 .region-value { color: var(--mint); font-family: "Roboto Slab", Georgia, serif; font-size: 1.45rem; font-weight: 600; margin: .15rem 0; }
+.region-fact-grid { display: grid; gap: .9rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.region-fact-label { color: var(--mint); font-size: .73rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.region-fact-grid p { font-size: .88rem; margin: .25rem 0 0; }
+.region-info .region-related { border-top: 1px solid var(--glass-border); font-size: .88rem; margin: .9rem 0 0; padding-top: .75rem; }
+.region-related a { font-weight: 600; }
 .map-caveat {
   background: rgba(249, 115, 22, .08);
   border-left: 3px solid var(--coral);
@@ -190,7 +196,7 @@
 .world-map-page .highlight-box h2 { margin-top: 0; }
 .world-map-page .highlight-box p { margin-bottom: 0; }
 @media (max-width: 760px) {
-  .region-details-grid, .trend-card { grid-template-columns: 1fr; }
+  .region-details-grid, .region-fact-grid, .trend-card { grid-template-columns: 1fr; }
   .world-map-page .header-actions { margin-left: 0; width: 100%; }
   .world-map-page .main-nav { flex: 1; }
 }
