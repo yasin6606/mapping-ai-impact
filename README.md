@@ -29,6 +29,7 @@ https://github.com/yasin6606/mapping-ai-impact
 index.html          ← main page
 css/styles.css      ← liquid glass design (Roboto Slab + Fira Sans)
 pages/
+  world-map.html    ← global data-centre electricity and regional map
   trends.html       ← time-series, distribution, scatter and ridgeline charts
   energy.html       ← electricity demand & growth
   water.html        ← cooling & WUE
