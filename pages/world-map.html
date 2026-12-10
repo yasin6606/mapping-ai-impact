@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A world map of data-centre electricity estimates and regional context from the project.">
+  <title>World data-centre electricity · Group Insights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600&family=Roboto+Slab:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/world-map.css">
+</head>
+<body class="world-map-page">
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <svg class="unige-mark" viewBox="0 0 60 60" aria-hidden="true">
+          <circle class="mark-outer" cx="30" cy="30" r="28"/>
+          <path class="mark-shield" d="M30 8 L48 16 L48 36 Q48 48 30 54 Q12 48 12 36 L12 16 Z"/>
+          <text class="mark-text" x="30" y="36" text-anchor="middle">UniGe</text>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">AI · Environment</span>
+          <span class="brand-sub">Group Insights</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <nav class="main-nav" aria-label="Main">
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../comparing.html">Comparisons</a></li>
+            <li><a href="trends.html">Trends</a></li>
+            <li><a href="energy.html">Energy</a></li>
+            <li><a href="world-map.html" class="active" aria-current="page">World map</a></li>
+            <li><a href="europe.html">Europe</a></li>
+            <li><a href="charts.html">Mix charts</a></li>
+            <li><a href="water.html">Water</a></li>
+            <li><a href="carbon.html">Carbon</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+  <button class="theme-toggle-fixed" type="button" aria-label="Toggle theme">◐</button>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Global demand · Regional context</p>
+        <h1>World data-centre electricity</h1>
+        <p class="subtitle">How demand is changing, and where the project’s regional estimates point</p>
+        <p class="hero-lead">Data centres used about 416 TWh of electricity worldwide in 2024. The map places the project’s illustrative regional estimates in context; they are not a complete or additive breakdown of global demand.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Interactive map</p>
+            <h2>Regional estimates, not country totals</h2>
+          </div>
+          <p class="section-intro">Circle area is proportional to the approximate electricity value. Select a marker or region label for details.</p>
+        </div>
+
+        <div class="map-card">
+          <div class="map-topline">
+            <div>
+              <span class="map-kicker">Global data-centre electricity</span>
+              <strong class="map-global-total" id="map-global-total">416 <span>TWh</span></strong>
+              <span class="map-global-year" id="map-global-year">2024 · recent estimate</span>
+            </div>
+            <p class="map-status" id="map-status" role="status" aria-live="polite">Loading world geography…</p>
+          </div>
+
+          <div class="map-scroll">
+            <svg class="world-map" id="world-map" viewBox="0 0 1200 600" role="group" aria-labelledby="world-map-title world-map-description">
+              <title id="world-map-title">World data-centre electricity estimates</title>
+              <desc id="world-map-description">An equirectangular map showing approximate regional data-centre electricity estimates for the United States, China, Europe, and Asia Pacific. Asia Pacific includes China, so the regional values overlap and must not be added.</desc>
+              <rect class="map-ocean" x="0" y="0" width="1200" height="600"/>
+              <g class="map-graticule" aria-hidden="true">
+                <path d="M200 0V600 M400 0V600 M600 0V600 M800 0V600 M1000 0V600"/>
+                <path d="M0 100H1200 M0 200H1200 M0 300H1200 M0 400H1200 M0 500H1200"/>
+              </g>
+              <g class="map-land" id="map-land" aria-hidden="true"></g>
+              <g class="map-marker" data-region="us" data-value="183" role="button" tabindex="0" aria-label="United States, approximately 183 terawatt-hours, illustrative recent regional estimate" aria-pressed="true" transform="translate(273 170)">
+                <circle class="marker-bubble" r="26"/>
+                <text class="marker-value" y="5">183</text>
+                <text class="marker-label" x="31" y="5">United States</text>
+              </g>
+              <g class="map-marker" data-region="europe" data-value="68" role="button" tabindex="0" aria-label="Europe, approximately 68 terawatt-hours, illustrative recent regional estimate" aria-pressed="false" transform="translate(650 133)">
+                <circle class="marker-bubble" r="15.9"/>
+                <text class="marker-value marker-value-small" y="4">68</text>
+                <text class="marker-label" x="21" y="5">Europe</text>
+              </g>
+              <g class="map-marker" data-region="china" data-value="102" role="button" tabindex="0" aria-label="China, approximately 102 terawatt-hours, illustrative recent regional estimate" aria-pressed="false" transform="translate(943 183)">
+                <circle class="marker-bubble" r="19.4"/>
+                <text class="marker-value marker-value-small" y="4">102</text>
+                <text class="marker-label" x="25" y="5">China</text>
+              </g>
+              <g class="map-marker" data-region="asia-pacific" data-value="150" role="button" tabindex="0" aria-label="Asia Pacific, approximately 150 terawatt-hours, illustrative recent estimate including China" aria-pressed="false" transform="translate(1033 260)">
+                <circle class="marker-bubble" r="23.5"/>
+                <text class="marker-value" y="5">150</text>
+                <text class="marker-label marker-label-below" y="43">Asia Pacific*</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="map-caption">
+            <div class="bubble-legend" aria-label="Bubble size legend">
+              <span class="legend-title">Approx. regional electricity (TWh)</span>
+              <span class="legend-bubble legend-bubble-small" aria-hidden="true"></span><span>~68</span>
+              <span class="legend-bubble legend-bubble-large" aria-hidden="true"></span><span>~183</span>
+            </div>
+            <p>Map projection: equirectangular. Regional values are rounded illustrations from the Energy page, not measurements for every country.</p>
+          </div>
+        </div>
+
+        <div class="region-details-grid">
+          <div class="region-choices" aria-label="Choose a region">
+            <button class="region-choice" type="button" data-region="us" aria-pressed="true">
+              <span>United States</span><strong>~183 TWh</strong>
+            </button>
+            <button class="region-choice" type="button" data-region="china" aria-pressed="false">
+              <span>China</span><strong>~102 TWh</strong>
+            </button>
+            <button class="region-choice" type="button" data-region="europe" aria-pressed="false">
+              <span>Europe</span><strong>~68 TWh</strong>
+            </button>
+            <button class="region-choice" type="button" data-region="asia-pacific" aria-pressed="false">
+              <span>Asia Pacific*</span><strong>~150 TWh</strong>
+            </button>
+          </div>
+          <article class="region-info" aria-live="polite">
+            <p class="eyebrow">Selected region · illustrative recent estimate</p>
+            <h3 id="region-title">United States</h3>
+            <p class="region-value" id="region-value">~183 TWh</p>
+            <p id="region-description">The project’s Energy page gives an approximate recent-year value of 183 TWh for the United States.</p>
+          </article>
+        </div>
+
+        <aside class="map-caveat">
+          <strong>Important:</strong> These regional figures are approximate, illustrative values from the project’s Energy page. Asia Pacific includes China, and the regions do not form a complete non-overlapping breakdown. Do not add the bubbles or treat them as country-level measurements.
+        </aside>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Time and scale</p>
+            <h2>Global data-centre electricity demand</h2>
+          </div>
+          <p class="section-intro">Choose a year to compare the rounded global estimates and the 2030 Base-case projection already shown on the Energy and Trends pages.</p>
+        </div>
+
+        <div class="trend-card">
+          <div class="trend-current">
+            <span class="map-kicker" id="global-period-label">2024 · recent estimate</span>
+            <strong id="global-value" aria-live="polite">416 TWh</strong>
+            <span id="global-period-note">Worldwide data-centre electricity consumption; not an AI-only estimate.</span>
+          </div>
+          <div class="trend-visual">
+            <svg class="global-trend" id="global-trend" viewBox="0 0 840 220" role="group" aria-labelledby="global-trend-title global-trend-description">
+              <title id="global-trend-title">Global data-centre electricity over time</title>
+              <desc id="global-trend-description">Rounded values rise from 269 terawatt-hours in 2020 to a Base-case projection of 950 terawatt-hours in 2030.</desc>
+              <g class="trend-grid" aria-hidden="true">
+                <path d="M56 45H800 M56 85H800 M56 125H800 M56 170H800"/>
+                <text x="48" y="49">1,000</text><text x="48" y="89">750</text><text x="48" y="129">500</text><text x="48" y="174">0</text>
+              </g>
+              <path class="trend-history" id="trend-history" d=""/>
+              <path class="trend-projection" id="trend-projection" d=""/>
+              <g id="trend-points"></g>
+              <text class="trend-axis-title" x="428" y="214">Year</text>
+            </svg>
+            <div class="year-control">
+              <label for="year-slider">Select year</label>
+              <input id="year-slider" type="range" min="0" max="4" step="1" value="2" aria-label="Select global data-centre electricity estimate year">
+              <div class="year-buttons" aria-label="Global electricity estimates by year">
+                <button type="button" data-year-index="0" aria-pressed="false">2020 · 269</button>
+                <button type="button" data-year-index="1" aria-pressed="false">2023 · 361</button>
+                <button type="button" data-year-index="2" aria-pressed="true">2024 · 416</button>
+                <button type="button" data-year-index="3" aria-pressed="false">2025 · 485</button>
+                <button type="button" data-year-index="4" aria-pressed="false">2030 · 950*</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="chart-note">Values are rounded figures used by the project: 2020 269, 2023 361, 2024 416, 2025 485 TWh, and the 2030 Base case 950 TWh. The 2030 value is a projection; all others are historical or recent estimates. These figures describe all data centres, not AI alone.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="highlight-box">
+          <h2>Sources and method</h2>
+          <ul>
+            <li>Global estimates and regional context: project Energy page, based on rounded IEA-linked figures and regional annex-style estimates.</li>
+            <li>Geographic boundaries: Natural Earth 1:110m Admin 0 Countries, public-domain dataset; rendered in an equirectangular projection.</li>
+            <li>Bubble area is scaled to the regional estimates. Regional estimates are illustrative, overlap, and must not be summed.</li>
+          </ul>
+          <p><a href="energy.html">Read the Energy page</a> · <a href="trends.html">Explore Trends & distributions</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Group Insights · Pantea, Bahareh, Yasin, Ferdaws · Università di Genova</p>
+    </div>
+  </footer>
+  <script src="../js/world-map.js" defer></script>
+</body>
+</html>
