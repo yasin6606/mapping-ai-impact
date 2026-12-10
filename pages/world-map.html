@@ -134,11 +134,22 @@
               <span>Asia Pacific*</span><strong>~150 TWh</strong>
             </button>
           </div>
-          <article class="region-info" aria-live="polite">
+          <article class="region-info" id="region-info" aria-live="polite" aria-atomic="true">
             <p class="eyebrow">Selected region · illustrative recent estimate</p>
             <h3 id="region-title">United States</h3>
             <p class="region-value" id="region-value">~183 TWh</p>
-            <p id="region-description">The project’s Energy page gives an approximate recent-year value of 183 TWh for the United States.</p>
+            <p class="region-summary" id="region-description">The Energy page identifies the United States as the largest share in its recent IEA-style regional breakdown.</p>
+            <div class="region-fact-grid">
+              <div>
+                <span class="region-fact-label">Regional context</span>
+                <p id="region-context">The regional chart lists the United States at about 183 TWh, ahead of China and Europe.</p>
+              </div>
+              <div>
+                <span class="region-fact-label">How to interpret it</span>
+                <p id="region-caveat">This rounded regional estimate is not a facility-level measurement or a footprint for an individual data centre.</p>
+              </div>
+            </div>
+            <p class="region-related"><a id="region-link" href="energy.html">Explore energy demand and scenarios →</a></p>
           </article>
         </div>
 

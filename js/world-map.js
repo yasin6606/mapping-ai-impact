@@ -7,22 +7,38 @@
     us: {
       name: 'United States',
       value: 183,
-      description: 'The project’s Energy page gives an approximate recent-year value of 183 TWh for the United States.'
+      description: 'The Energy page identifies the United States as the largest share in its recent IEA-style regional breakdown.',
+      context: 'The regional chart lists the United States at about 183 TWh, ahead of China and Europe.',
+      caveat: 'This rounded regional estimate is not a facility-level measurement or a footprint for an individual data centre.',
+      relatedPage: 'energy.html',
+      relatedLabel: 'Explore energy demand and scenarios →'
     },
     china: {
       name: 'China',
       value: 102,
-      description: 'The project’s Energy page gives an approximate recent-year value of 102 TWh for China.'
+      description: 'The Energy page places China after the United States in its recent IEA-style regional breakdown.',
+      context: 'The regional chart lists China at about 102 TWh, after the United States.',
+      caveat: 'This rounded regional estimate is not a facility-level measurement or a footprint for an individual data centre.',
+      relatedPage: 'energy.html',
+      relatedLabel: 'Explore energy demand and scenarios →'
     },
     europe: {
       name: 'Europe',
       value: 68,
-      description: 'The project’s Energy page gives an approximate recent-year value of 68 TWh for Europe.'
+      description: 'The Energy page places Europe after the United States and China in its recent IEA-style regional breakdown.',
+      context: 'The Europe page identifies the UK, Germany, France and the Netherlands among the region’s densest data-centre markets. It also notes that facility counts describe distribution, not electricity use.',
+      caveat: 'The ~68 TWh figure is a rounded regional estimate, not the footprint of any one country or facility. National electricity mixes also differ.',
+      relatedPage: 'europe.html',
+      relatedLabel: 'Explore European location and grid context →'
     },
     'asia-pacific': {
       name: 'Asia Pacific*',
       value: 150,
-      description: 'The project’s Energy page gives an approximate recent-year value of 150 TWh for Asia Pacific as a bloc. This bloc includes China and overlaps the China estimate.'
+      description: 'The Energy page shows Asia Pacific as a bloc estimate and notes that the region includes China.',
+      context: 'The regional chart lists Asia Pacific at about 150 TWh as a bloc.',
+      caveat: 'Asia Pacific includes China, so this estimate overlaps the separate China value and must not be added to it.',
+      relatedPage: 'energy.html',
+      relatedLabel: 'Explore energy demand and scenarios →'
     }
   };
   var globalEstimates = [
@@ -72,6 +88,11 @@
     document.getElementById('region-title').textContent = region.name;
     document.getElementById('region-value').textContent = '~' + region.value + ' TWh';
     document.getElementById('region-description').textContent = region.description;
+    document.getElementById('region-context').textContent = region.context;
+    document.getElementById('region-caveat').textContent = region.caveat;
+    var relatedLink = document.getElementById('region-link');
+    relatedLink.href = region.relatedPage;
+    relatedLink.textContent = region.relatedLabel;
   }
 
   var largestRegionalValue = Math.max.apply(null, Object.keys(regions).map(function (id) {
