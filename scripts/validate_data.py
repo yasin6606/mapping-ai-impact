@@ -237,6 +237,8 @@ def validate_mix_snapshot() -> None:
     chart_count = compare_embedded_array(charts_page, "mix2024", keyed, 2024, chart_columns)
     trends_count = compare_embedded_array(trends_page, "mix", keyed, 2024, chart_columns)
     compare_embedded_array(charts_page, "coalChange", keyed, 2020, {"y2020": "Coal"})
+    compare_embedded_array(trends_page, "coal", keyed, 2020, {"y2020": "Coal"})
+    compare_embedded_array(trends_page, "coal", keyed, 2024, {"y2024": "Coal"})
     print(f"  electricity-mix.csv: {len(rows)} rows; {chart_count} chart and {trends_count} trend rows match")
 
 
