@@ -1,8 +1,5 @@
 /* Assignment 1: scoped additions, using the established site theme. */
 .comparison-page { overflow-x: clip; }
-.comparison-page .header-inner { flex-wrap: wrap; }
-.comparison-page .header-actions { flex-wrap: wrap; }
-.comparison-page .main-nav ul { flex-wrap: wrap; }
 .comparison-page .hero { padding-bottom: 1.6rem; }
 .comparison-page .hero h1 { max-width: 900px; font-size: clamp(2.1rem, 5.5vw, 4.3rem); }
 .comparison-page .hero-lead { max-width: 47rem; font-size: 1.15rem; }
@@ -58,8 +55,6 @@
 @media (max-width: 720px) {
   .comparison-reading { grid-template-columns: 1fr; gap: .7rem; }
   .waffle-layout { grid-template-columns: 1fr; gap: 1rem; max-width: 330px; }
-  .comparison-page .header-actions { margin-left: 0; width: 100%; }
-  .comparison-page .main-nav { flex: 1; }
   .comparison-card { scroll-margin-top: 12rem; }
 }
 @media print {
