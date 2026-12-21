@@ -228,7 +228,7 @@
       var data = mix2024.map(function (d) { return { country: d.country, v: d.Wind }; })
         .sort(function (a, b) { return b.v - a.v; });
       var m = { t: 8, r: 48, b: 20, l: 110 };
-      var w = Math.max(280, Math.min(720, (el.clientWidth || 720) - m.l - m.r));
+      var w = Math.max(280, (el.clientWidth || 720) - m.l - m.r));
       var h = data.length * 30;
       var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + (w + m.l + m.r) + ' ' + (h + m.t + m.b));
       var g = svg.append('g').attr('transform', 'translate(' + m.l + ',' + m.t + ')');
@@ -253,7 +253,7 @@
       var keys = ['Wind', 'Solar'];
       var data = mix2024.slice().sort(function (a, b) { return (b.Wind + b.Solar) - (a.Wind + a.Solar); });
       var m = { t: 12, r: 12, b: 48, l: 40 };
-      var w = Math.max(280, Math.min(720, (el.clientWidth || 720) - m.l - m.r));
+      var w = Math.max(280, (el.clientWidth || 720) - m.l - m.r));
       var h = 260;
       var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + (w + m.l + m.r) + ' ' + (h + m.t + m.b));
       var g = svg.append('g').attr('transform', 'translate(' + m.l + ',' + m.t + ')');
@@ -329,7 +329,7 @@
       });
       var stacked = d3.stack().keys(src)(data);
       var m = { t: 8, r: 8, b: 48, l: 40 };
-      var w = Math.max(280, Math.min(720, (el.clientWidth || 720) - m.l - m.r));
+      var w = Math.max(280, (el.clientWidth || 720) - m.l - m.r));
       var h = 280;
       var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + (w + m.l + m.r) + ' ' + (h + m.t + m.b));
       var g = svg.append('g').attr('transform', 'translate(' + m.l + ',' + m.t + ')');
@@ -396,7 +396,7 @@
         return { name: d.country, children: sources.map(function (k) { return { name: k, value: d[k] || 0 }; }).filter(function (x) { return x.value > 0; }) };
       }) };
       var m = { t: 4, r: 4, b: 4, l: 4 };
-      var size = Math.min(700, Math.max(320, (el.clientWidth || 600)));
+      var size = Math.max(320, (el.clientWidth || 600));
       var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + size + ' ' + size);
       var pack = d3.pack().size([size, size]).padding(3);
       var root = d3.hierarchy(rootData).sum(function (d) { return d.value || 0; });
@@ -420,7 +420,7 @@
       var c = colors();
       var data = coalChange.slice().sort(function (a, b) { return b.y2020 - a.y2020; });
       var m = { t: 12, r: 40, b: 20, l: 110 };
-      var w = Math.max(280, Math.min(720, (el.clientWidth || 720) - m.l - m.r));
+      var w = Math.max(280, (el.clientWidth || 720) - m.l - m.r));
       var h = data.length * 32;
       var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + (w + m.l + m.r) + ' ' + (h + m.t + m.b));
       var g = svg.append('g').attr('transform', 'translate(' + m.l + ',' + m.t + ')');
@@ -453,7 +453,7 @@
       });
       var stacked = d3.stack().keys(src)(data);
       var m = { t: 8, r: 8, b: 48, l: 48 };
-      var w = Math.max(280, Math.min(720, (el.clientWidth || 720) - m.l - m.r));
+      var w = Math.max(280, (el.clientWidth || 720) - m.l - m.r));
       var h = 280;
       var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + (w + m.l + m.r) + ' ' + (h + m.t + m.b));
       var g = svg.append('g').attr('transform', 'translate(' + m.l + ',' + m.t + ')');
