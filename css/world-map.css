@@ -1,4 +1,5 @@
-.world-map-page { overflow-x: clip; }
+.world-map-page { min-width: 0; overflow-x: clip; }
+.world-map-page .map-card, .world-map-page .trend-card, .world-map-page .map-scroll { min-width: 0; max-width: 100%; }
 .world-map-page :focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; }
 .world-map-page .hero h1 { max-width: 900px; }
 .world-map-page .hero-lead { max-width: 50rem; }
@@ -34,14 +35,15 @@
 .map-global-total span { color: var(--mint); font-size: .6em; }
 .map-global-year { color: var(--text-soft); font-size: .9rem; }
 .map-status { color: var(--text-soft); font-size: .82rem; margin: 0; }
-.map-scroll { overflow-x: auto; }
+.map-scroll { overflow-x: clip; min-width: 0; max-width: 100%; }
 .world-map {
   background: var(--bg-soft);
   border: 1px solid var(--glass-border);
   border-radius: 12px;
   display: block;
   height: auto;
-  min-width: 680px;
+  min-width: 0;
+  max-width: 100%;
   width: 100%;
 }
 .map-ocean { fill: var(--bg-soft); }
