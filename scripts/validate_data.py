@@ -115,7 +115,7 @@ def compare_embedded_array(
 def validate_comparison_javascript(rows: list[dict[str, str]]) -> None:
     script = ROOT / "comparison.js"
     text = script.read_text(encoding="utf-8")
-    match = re.search(r"\\bvar\\s+rows\\s*=\\s*(\\[.*?\\]);", text, flags=re.DOTALL)
+    match = re.search(r"\bvar\s+rows\s*=\s*(\[.*?\]);", text, flags=re.DOTALL)
     require(match is not None, "comparison.js has no embedded rows array")
     embedded = json.loads(match.group(1))
     by_country = {row["country"]: row for row in rows}
