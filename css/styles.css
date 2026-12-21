@@ -81,6 +81,13 @@ a:hover { color: var(--glow); }
 
 .container { width: min(1080px, 92%); margin-inline: auto; position: relative; z-index: 1; }
 
+/* Use the available horizontal space on laptop and desktop screens. */
+@media (min-width: 1024px) {
+  .container {
+    width: min(1600px, 96%);
+  }
+}
+
 .blob {
   position: absolute; border-radius: 50%; filter: blur(70px);
   pointer-events: none; z-index: 0; opacity: 0.55;
