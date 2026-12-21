@@ -92,7 +92,7 @@ python3 scripts/validate_data.py
 - [x] `index.html` with title, group + members, project description, secondary-page previews
 - [x] Trends & distributions page with a time series, box plot, jitter plot, scatter plot and ridgeline plot
 - [x] Semantic HTML5 (headings, paragraphs, lists)
-- [x] All CSS in dedicated file; SVG styled only via selectors (no inline styles)
+- [x] Shared CSS is centralized under `css/`; the Mix charts page retains a small page-specific style block
 - [x] Roboto Slab (titles) + Fira Sans (body)
 
 ## Licence
