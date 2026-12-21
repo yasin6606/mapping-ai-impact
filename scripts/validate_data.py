@@ -112,6 +112,40 @@ def compare_embedded_array(
     return count
 
 
+def validate_comparison_javascript(rows: list[dict[str, str]]) -> None:
+    script = ROOT / "comparison.js"
+    text = script.read_text(encoding="utf-8")
+    match = re.search(r"\\bvar\\s+rows\\s*=\\s*(\\[.*?\\]);", text, flags=re.DOTALL)
+    require(match is not None, "comparison.js has no embedded rows array")
+    embedded = json.loads(match.group(1))
+    by_country = {row["country"]: row for row in rows}
+    require(len(embedded) == len(rows), "comparison.js row count differs from comparison.csv")
+
+    fields = {
+        "intensity": "electricity_carbon_intensity_gco2eq_per_kwh",
+        "fossil": "fossil_fuels_electricity_share_pct",
+        "renewables": "renewables_electricity_share_pct",
+        "nuclear": "nuclear_electricity_share_pct",
+        "wind": "wind_electricity_share_pct",
+        "solar": "solar_electricity_share_pct",
+        "hydro": "hydro_electricity_share_pct",
+        "coal": "coal_electricity_share_pct",
+        "gas": "gas_electricity_share_pct",
+    }
+    for item in embedded:
+        country = item.get("country")
+        require(country in by_country, f"comparison.js has an unexpected country: {country}")
+        snapshot = by_country[country]
+        require(int(item["year"]) == int(snapshot["year"]), f"comparison.js year differs for {country}")
+        for js_field, csv_field in fields.items():
+            actual = numeric(str(item[js_field]), f"comparison.js {country} {js_field}")
+            expected = numeric(snapshot[csv_field], f"comparison.csv {country} {csv_field}")
+            require(
+                abs(actual - expected) < 1e-8,
+                f"comparison.js {country} {js_field} differs from comparison.csv",
+            )
+
+
 def validate_comparison_snapshot() -> None:
     path = ROOT / "comparison.csv"
     fields, rows = read_csv(path)
@@ -160,6 +194,8 @@ def validate_comparison_snapshot() -> None:
             abs(total - 100.0) <= tolerance,
             f"{row['country']}: generation shares sum to {total:.6f}%, outside ±{tolerance} pp",
         )
+
+    validate_comparison_javascript(rows)
 
 
 def validate_mix_snapshot() -> None:
