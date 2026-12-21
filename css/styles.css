@@ -79,14 +79,7 @@ h3 { font-size: 1.15rem; }
 a { color: var(--mint); text-underline-offset: 3px; transition: color 0.2s; }
 a:hover { color: var(--glow); }
 
-.container { width: min(1080px, 92%); margin-inline: auto; position: relative; z-index: 1; }
-
-/* Use the available horizontal space on laptop and desktop screens. */
-@media (min-width: 1024px) {
-  .container {
-    width: min(1600px, 96%);
-  }
-}
+.container { width: 100%; max-width: none; padding-inline: clamp(12px, 2vw, 32px); margin-inline: auto; position: relative; z-index: 1; }
 
 .blob {
   position: absolute; border-radius: 50%; filter: blur(70px);
@@ -356,7 +349,7 @@ a:hover { color: var(--glow); }
 }
 .chart-title { font-family: "Roboto Slab", serif; font-size: 1.08rem; margin: 0 0 0.9rem; color: var(--heading); }
 .chart-note { font-size: 0.8rem; color: var(--text-soft); margin: 0.5rem 0 0; }
-.svg-chart { width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; }
+.svg-chart { width: 100%; max-width: 100%; height: auto; display: block; margin: 0 auto; }
 
 .axis-label { font-family: "Fira Sans", sans-serif; font-size: 11px; fill: var(--text-soft); }
 .tick-label { font-family: "Fira Sans", sans-serif; font-size: 11px; fill: var(--text); }
