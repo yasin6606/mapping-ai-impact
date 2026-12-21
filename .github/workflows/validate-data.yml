@@ -1,0 +1,29 @@
+name: Validate data snapshots
+
+on:
+  push:
+    branches:
+      - main
+      - fix/submission-data-snapshot
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate-data:
+    name: Validate data and chart consistency
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate committed data snapshots
+        run: python scripts/validate_data.py
