@@ -119,11 +119,13 @@ a:hover { color: var(--glow); }
   align-items: center;
   flex-wrap: nowrap;
   gap: 0.5rem;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 100%;
   margin-left: auto;
 }
 
-.main-nav { min-width: 0; }
+.main-nav { min-width: 0; max-width: 100%; }
 .main-nav ul {
   list-style: none; margin: 0; padding: 0;
   display: flex; align-items: center; gap: 0.2rem; flex-wrap: nowrap;
@@ -375,8 +377,17 @@ a:hover { color: var(--glow); }
 .legend-coral { fill: var(--bar-accent); }
 .legend-text { font-family: "Fira Sans", sans-serif; font-size: 12px; fill: var(--text-soft); }
 
+@media (max-width: 1024px) {
+  .header-inner { flex-wrap: wrap; }
+  .header-actions { flex: 1 1 100%; width: 100%; margin-left: 0; }
+  .main-nav { flex: 1 1 auto; width: 100%; }
+  .main-nav ul { flex-wrap: wrap; }
+}
+
 @media (max-width: 720px) {
   .header-inner { flex-wrap: wrap; }
+  .header-actions { flex: 1 1 100%; width: 100%; margin-left: 0; }
+  .main-nav { flex: 1 1 auto; width: 100%; }
   .main-nav ul { flex-wrap: wrap; }
   .brand-sub { display: none; }
   .section-heading { align-items: start; flex-direction: column; gap: 0.4rem; }
