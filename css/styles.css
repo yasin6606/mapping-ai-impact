@@ -50,7 +50,10 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; max-width: 100%; overflow-x: clip; }
+body { max-width: 100%; overflow-x: clip; }
+img, svg, video, canvas, iframe { max-width: 100%; }
+.container, main, section, article, .glass-card, .chart-wrap { min-width: 0; }
 
 body {
   margin: 0;
@@ -86,7 +89,7 @@ a:hover { color: var(--glow); }
   pointer-events: none; z-index: 0; opacity: 0.55;
 }
 .blob-1 { width: 380px; height: 380px; background: var(--teal); top: -100px; left: -80px; }
-.blob-2 { width: 280px; height: 280px; background: var(--coral); top: 45%; right: -60px; opacity: 0.3; }
+.blob-2 { width: 280px; height: 280px; background: var(--coral); top: 45%; right: 0; opacity: 0.3; }
 
 /* Header – no wrap that hides controls */
 .site-header {
@@ -114,16 +117,21 @@ a:hover { color: var(--glow); }
 .header-actions {
   display: flex;
   align-items: center;
+  flex-wrap: nowrap;
   gap: 0.5rem;
   flex-shrink: 0;
   margin-left: auto;
 }
 
+.main-nav { min-width: 0; }
 .main-nav ul {
   list-style: none; margin: 0; padding: 0;
-  display: flex; gap: 0.2rem; flex-wrap: nowrap;
+  display: flex; align-items: center; gap: 0.2rem; flex-wrap: nowrap;
 }
 .main-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
   color: var(--text-soft); text-decoration: none; font-weight: 500; font-size: 0.88rem;
   padding: 0.35rem 0.7rem; border-radius: 999px; transition: background 0.2s, color 0.2s;
   white-space: nowrap;
@@ -345,7 +353,8 @@ a:hover { color: var(--glow); }
 .chart-wrap {
   background: var(--card); backdrop-filter: blur(10px);
   border: 1px solid var(--glass-border); border-radius: 18px;
-  padding: 1.35rem; margin: 1.3rem 0; box-shadow: var(--shadow); overflow-x: auto;
+  padding: clamp(.85rem, 2.5vw, 1.35rem); margin: 1.3rem 0; box-shadow: var(--shadow);
+  min-width: 0; overflow-x: clip;
 }
 .chart-title { font-family: "Roboto Slab", serif; font-size: 1.08rem; margin: 0 0 0.9rem; color: var(--heading); }
 .chart-note { font-size: 0.8rem; color: var(--text-soft); margin: 0.5rem 0 0; }

@@ -15,8 +15,8 @@
     .trend-card { margin-bottom:1.35rem; }
     .trend-card h2 { font-size:1.25rem; margin:0 0 .45rem; }
     .trend-card .chart-desc { color:var(--text-soft); margin:0 0 .9rem; }
-    .trend-host { width:100%; min-height:180px; overflow-x:auto; }
-    .trend-host svg { display:block; width:100%; max-width:820px; height:auto; margin:0 auto; }
+    .trend-host { width:100%; min-width:0; min-height:180px; overflow-x:clip; }
+    .trend-host svg { display:block; width:100%; max-width:100%; height:auto; margin:0 auto; }
     .trend-host .axis text { fill:var(--text-soft); font:11px "Fira Sans",sans-serif; }
     .trend-host .axis path,.trend-host .axis line { stroke:var(--text-soft); opacity:.45; }
     .trend-host .grid line { stroke:var(--text-soft); opacity:.18; stroke-dasharray:3 4; }

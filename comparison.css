@@ -1,8 +1,6 @@
 /* Assignment 1: scoped additions, using the established site theme. */
-.comparison-page { overflow-x: clip; }
-.comparison-page .header-inner { flex-wrap: wrap; }
-.comparison-page .header-actions { flex-wrap: wrap; }
-.comparison-page .main-nav ul { flex-wrap: wrap; }
+.comparison-page { min-width: 0; overflow-x: clip; }
+.comparison-page .comparison-card, .comparison-page .comparison-scroll, .comparison-page .comparison-table { min-width: 0; max-width: 100%; }
 .comparison-page .hero { padding-bottom: 1.6rem; }
 .comparison-page .hero h1 { max-width: 900px; font-size: clamp(2.1rem, 5.5vw, 4.3rem); }
 .comparison-page .hero-lead { max-width: 47rem; font-size: 1.15rem; }
@@ -15,8 +13,8 @@
 .comparison-card { background: var(--card); border: 1px solid var(--glass-border); border-radius: 18px; padding: clamp(1rem, 3vw, 2rem); margin: 1.5rem 0; scroll-margin-top: 8rem; }
 .comparison-card-head h2 { margin: .3rem 0 .7rem; }
 .comparison-card-head > p:last-child { color: var(--text-soft); margin: 0 0 1rem; }
-.comparison-scroll { overflow-x: auto; margin: .8rem 0; }
-.comparison-scroll > svg { display: block; width: 100%; min-width: 640px; height: auto; font-family: "Fira Sans", sans-serif; }
+.comparison-scroll { overflow-x: clip; margin: .8rem 0; min-width: 0; }
+.comparison-scroll > svg { display: block; width: 100%; max-width: 100%; min-width: 0; height: auto; font-family: "Fira Sans", sans-serif; }
 .comparison-control { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; font-weight: 500; font-size: .9rem; margin: 1rem 0; }
 .comparison-control select { font: inherit; color: var(--heading); background: var(--bg-soft); border: 1px solid var(--text-soft); padding: .5rem .8rem; border-radius: 6px; min-height: 42px; }
 .comparison-page :focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; }
@@ -49,17 +47,15 @@
 #waffle-summary h3 { margin-top: 0; }
 #waffle-summary p { margin: .6rem 0; }
 #waffle-summary strong { font-size: 1.4rem; }
-.comparison-table { overflow-x: auto; margin-top: 1rem; }
-.comparison-table table { border-collapse: collapse; min-width: 900px; width: 100%; font-size: .82rem; }
+.comparison-table { overflow-x: clip; margin-top: 1rem; min-width: 0; max-width: 100%; }
+.comparison-table table { border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 0; font-size: clamp(.62rem, 1.1vw, .82rem); }
 .comparison-table caption { text-align: left; color: var(--text-soft); margin-bottom: .8rem; }
-.comparison-table th, .comparison-table td { padding: .6rem; border-bottom: 1px solid var(--glass-border); text-align: right; }
+.comparison-table th, .comparison-table td { padding: clamp(.25rem, 1vw, .6rem); border-bottom: 1px solid var(--glass-border); text-align: right; overflow-wrap: anywhere; }
 .comparison-table th:first-child { text-align: left; }
 .comparison-page summary { cursor: pointer; color: var(--mint); font-weight: 500; padding: .7rem 0; }
 @media (max-width: 720px) {
   .comparison-reading { grid-template-columns: 1fr; gap: .7rem; }
   .waffle-layout { grid-template-columns: 1fr; gap: 1rem; max-width: 330px; }
-  .comparison-page .header-actions { margin-left: 0; width: 100%; }
-  .comparison-page .main-nav { flex: 1; }
   .comparison-card { scroll-margin-top: 12rem; }
 }
 @media print {
