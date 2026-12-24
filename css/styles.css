@@ -380,6 +380,14 @@ a:hover { color: var(--glow); }
 .legend-coral, .legend-eu { fill: var(--bar-accent); }
 .legend-text { font-family: "Fira Sans", sans-serif; font-size: 12px; fill: var(--text-soft); }
 
+/* Phones: wide fixed-size charts scroll inside their own card, so their text
+   stays readable and the page itself never scrolls sideways. */
+.chart-scroll { min-width: 0; max-width: 100%; }
+@media screen and (max-width: 720px) {
+  .chart-scroll { overflow-x: auto; }
+  .chart-scroll > .svg-chart { min-width: 680px; }
+}
+
 @media (max-width: 1024px) {
   .header-inner { flex-wrap: wrap; }
   .header-actions { flex: 1 1 100%; width: 100%; margin-left: 0; }
