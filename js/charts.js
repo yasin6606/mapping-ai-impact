@@ -62,13 +62,16 @@
     g.append('path').datum(hist).attr('class', 'area-path').attr('d', area).attr('fill', c.area);
     g.append('path').datum(hist).attr('class', 'line-path').attr('d', line).attr('fill', 'none').attr('stroke', c.teal).attr('stroke-width', 2.6);
     if (proj.length > 1) {
-      g.append('path').datum(proj).attr('class', 'line-path').attr('d', line)
+      g.append('path').datum(proj).attr('class', 'line-path line-projection').attr('d', line)
         .attr('fill', 'none').attr('stroke', c.coral).attr('stroke-width', 2.4).attr('stroke-dasharray', '6 4');
     }
 
     g.selectAll('.dot-hist').data(hist).enter().append('circle')
       .attr('class', 'dot').attr('cx', function (d) { return x(d.year); }).attr('cy', function (d) { return y(d.twh); })
       .attr('r', 4).attr('fill', c.teal);
+    g.selectAll('.dot-projection').data(data.filter(function (d) { return d.projected; })).enter().append('circle')
+      .attr('class', 'dot dot-projection').attr('cx', function (d) { return x(d.year); }).attr('cy', function (d) { return y(d.twh); })
+      .attr('r', 4).attr('fill', c.coral);
   }
 
   /** Horizontal bars */
@@ -135,7 +138,7 @@
     g.select('.domain').remove();
 
     g.selectAll('.bar').data(data).enter().append('rect')
-      .attr('class', 'bar')
+      .attr('class', function (d) { return d.accent ? 'bar bar-accent' : 'bar'; })
       .attr('x', function (d) { return x(d.name); })
       .attr('width', x.bandwidth())
       .attr('y', function (d) { return y(d.twh); })

@@ -15,6 +15,7 @@
     .chart-desc { color: var(--text-soft); font-size: 0.95rem; margin: 0 0 0.8rem; }
     .d3-host { width: 100%; min-width: 0; min-height: 140px; overflow-x: clip; }
     .d3-host svg { width: 100%; max-width: 100%; height: auto; display: block; }
+    #c3 svg, #c5 svg, #c9 svg { max-height: max(420px, 80vh); }
     .chart-error { color: #f97316; font-size: 0.9rem; padding: 0.5rem 0; }
   </style>
 </head>
@@ -252,7 +253,7 @@
       var c = colors();
       var keys = ['Wind', 'Solar'];
       var data = mix2024.slice().sort(function (a, b) { return (b.Wind + b.Solar) - (a.Wind + a.Solar); });
-      var m = { t: 12, r: 12, b: 48, l: 40 };
+      var m = { t: 12, r: 12, b: 56, l: 40 };
       var w = Math.max(160, (el.clientWidth || 720) - m.l - m.r);
       var h = 260;
       var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + (w + m.l + m.r) + ' ' + (h + m.t + m.b));
@@ -306,7 +307,7 @@
               .attr('x', x(k) + x.bandwidth() / 2)
               .attr('y', y(row.country) + y.bandwidth() / 2)
               .attr('dy', '0.35em').attr('text-anchor', 'middle')
-              .attr('fill', '#0a1628').attr('font-size', 10).attr('font-weight', 600)
+              .attr('fill', d3.lab(col(row[k])).l < 50 ? '#f8fafc' : '#0a1628').attr('font-size', 10).attr('font-weight', 600)
               .text(Math.round(row[k] * 100) + '%');
           }
         });
@@ -328,7 +329,7 @@
         return row;
       });
       var stacked = d3.stack().keys(src)(data);
-      var m = { t: 8, r: 8, b: 48, l: 40 };
+      var m = { t: 8, r: 8, b: 56, l: 40 };
       var w = Math.max(160, (el.clientWidth || 720) - m.l - m.r);
       var h = 280;
       var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + (w + m.l + m.r) + ' ' + (h + m.t + m.b));
@@ -452,7 +453,7 @@
         return row;
       });
       var stacked = d3.stack().keys(src)(data);
-      var m = { t: 8, r: 8, b: 48, l: 48 };
+      var m = { t: 8, r: 8, b: 56, l: 48 };
       var w = Math.max(160, (el.clientWidth || 720) - m.l - m.r);
       var h = 280;
       var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + (w + m.l + m.r) + ' ' + (h + m.t + m.b));
@@ -507,5 +508,6 @@
     window.addEventListener('resize', drawAll);
   })();
   </script>
+  <script src="../js/theme-restore.js" defer></script>
 </body>
 </html>

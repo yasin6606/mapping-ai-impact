@@ -103,6 +103,20 @@
     marker.querySelector('.marker-bubble').setAttribute('r', radius.toFixed(2));
   });
 
+  // Draw the legend circles at the size the matching bubbles have on screen.
+  function sizeLegend() {
+    var map = document.getElementById('world-map');
+    var scale = map.getBoundingClientRect().width / map.viewBox.baseVal.width;
+    [['.legend-bubble-small', regions.europe.value], ['.legend-bubble-large', regions.us.value]].forEach(function (item) {
+      var bubble = document.querySelector(item[0]);
+      var size = (2 * 26 * Math.sqrt(item[1] / largestRegionalValue) * scale).toFixed(1) + 'px';
+      bubble.style.width = size;
+      bubble.style.height = size;
+    });
+  }
+  sizeLegend();
+  window.addEventListener('resize', sizeLegend);
+
   document.querySelectorAll('.region-choice').forEach(function (button) {
     button.addEventListener('click', function () {
       selectRegion(button.getAttribute('data-region'));
@@ -201,6 +215,10 @@
   drawGlobalTrend();
   selectYear(2);
   selectRegion('us');
+  // Browsers may restore the slider position on reload or back navigation.
+  window.addEventListener('pageshow', function () {
+    selectYear(Number(document.getElementById('year-slider').value));
+  });
 
   fetch('../assets/world-land.svg')
     .then(function (response) {
