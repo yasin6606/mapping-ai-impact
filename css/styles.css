@@ -373,6 +373,7 @@ a:hover { color: var(--glow); }
 .line-projection { stroke: var(--bar-accent); }
 .area-path { fill: var(--area); stroke: none; }
 .dot { fill: var(--line); stroke: var(--bg); stroke-width: 1.5; }
+.dot-projection { fill: var(--bar-accent); }
 .grid-line { stroke: var(--grid); stroke-width: 1; stroke-dasharray: 4 4; }
 .legend-swatch { stroke: none; }
 .legend-teal, .legend-country { fill: var(--bar-fill); }

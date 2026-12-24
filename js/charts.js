@@ -69,6 +69,9 @@
     g.selectAll('.dot-hist').data(hist).enter().append('circle')
       .attr('class', 'dot').attr('cx', function (d) { return x(d.year); }).attr('cy', function (d) { return y(d.twh); })
       .attr('r', 4).attr('fill', c.teal);
+    g.selectAll('.dot-projection').data(data.filter(function (d) { return d.projected; })).enter().append('circle')
+      .attr('class', 'dot dot-projection').attr('cx', function (d) { return x(d.year); }).attr('cy', function (d) { return y(d.twh); })
+      .attr('r', 4).attr('fill', c.coral);
   }
 
   /** Horizontal bars */

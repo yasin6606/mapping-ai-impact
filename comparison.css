@@ -56,6 +56,9 @@
 @media (max-width: 720px) {
   .comparison-reading { grid-template-columns: 1fr; gap: .7rem; }
   .waffle-layout { grid-template-columns: 1fr; gap: 1rem; max-width: 330px; }
+}
+/* The wrapped sticky header is still three rows tall a little above 720px. */
+@media (max-width: 820px) {
   .comparison-card { scroll-margin-top: 13rem; }
 }
 @media print {
