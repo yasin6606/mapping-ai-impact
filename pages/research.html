@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -23,16 +23,20 @@
           <span class="brand-sub">Università di Genova</span>
         </div>
       </div>
-      <nav class="main-nav" aria-label="Main">
-        <ul>
-          <li><a href="../index.html">Home</a></li>
-          <li><a href="adoption.html">Adoption</a></li>
-          <li><a href="investment.html">Investment</a></li>
-          <li><a href="research.html" class="active">Research</a></li>
-        </ul>
-      </nav>
+      <div class="header-actions">
+        <nav class="main-nav" aria-label="Main">
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="adoption.html">Adoption</a></li>
+            <li><a href="investment.html">Investment</a></li>
+            <li><a href="research.html" class="active">Research</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Toggle theme">◐</button>
+      </div>
     </div>
   </header>
+  <button class="theme-toggle-fixed" type="button" aria-label="Toggle theme">◐</button>
 
   <main>
     <section class="hero">
@@ -65,7 +69,7 @@
             <text class="bar-label" x="630" y="84" text-anchor="start">91 %</text>
             <text class="tick-label" x="150" y="84" text-anchor="end">Industry</text>
 
-            <rect class="bar" x="160" y="120" width="50" height="36"/>
+            <rect class="bar" x="160" y="120" width="45.5" height="36"/>
             <text class="bar-label" x="220" y="144" text-anchor="start">~9 %</text>
             <text class="tick-label" x="150" y="144" text-anchor="end">Academia / other</text>
 
@@ -84,5 +88,9 @@
       <p>© 2026 Group Insights · Yasin, Bahareh, Pantea & Ferdaws · Università di Genova</p>
     </div>
   </footer>
+  <script>
+  (function(){var root=document.documentElement,key='insights-theme',s=null;try{s=localStorage.getItem(key);}catch(_){}if(s==='light'||s==='dark')root.setAttribute('data-theme',s);function sync(){var t=root.getAttribute('data-theme')||'dark',label=t==='dark'?'☀':'☾';document.querySelectorAll('.theme-toggle,.theme-toggle-fixed').forEach(function(b){b.textContent=label;});}sync();function toggle(){var n=(root.getAttribute('data-theme')||'dark')==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem(key,n);}catch(_){}sync();}document.querySelectorAll('.theme-toggle,.theme-toggle-fixed').forEach(function(b){b.addEventListener('click',toggle);});})();
+  </script>
+  <script src="../js/theme-restore.js" defer></script>
 </body>
 </html>

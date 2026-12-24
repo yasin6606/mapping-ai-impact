@@ -322,10 +322,10 @@ a:hover { color: var(--glow); }
 
 .highlight-box {
   background: linear-gradient(135deg, rgba(13, 148, 136, 0.12), transparent);
-  border-left: 4px solid var(--mint);
-  padding: 1.2rem 1.4rem; margin-top: 1.4rem;
+  padding: 1.2rem 1.4rem; margin: 1.4rem 0;
   border-radius: 0 16px 16px 0;
-  border: 1px solid var(--glass-border); border-left-width: 4px;
+  border: 1px solid var(--glass-border);
+  border-left: 4px solid var(--mint);
 }
 .highlight-box ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
 .highlight-box li { margin-bottom: 0.3rem; }
@@ -360,21 +360,23 @@ a:hover { color: var(--glow); }
 }
 .chart-title { font-family: "Roboto Slab", serif; font-size: 1.08rem; margin: 0 0 0.9rem; color: var(--heading); }
 .chart-note { font-size: 0.8rem; color: var(--text-soft); margin: 0.5rem 0 0; }
-.svg-chart { width: 100%; max-width: 100%; height: auto; display: block; margin: 0 auto; }
+/* max-height keeps a full-width chart from growing taller than the screen. */
+.svg-chart { width: 100%; max-width: 100%; height: auto; max-height: max(420px, 80vh); display: block; margin: 0 auto; }
 
 .axis-label { font-family: "Fira Sans", sans-serif; font-size: 11px; fill: var(--text-soft); }
 .tick-label { font-family: "Fira Sans", sans-serif; font-size: 11px; fill: var(--text); }
 .bar { fill: var(--bar-fill); transition: fill 0.2s; }
 .bar:hover { fill: var(--mint); }
-.bar-accent { fill: var(--bar-accent); }
+.bar-accent, .bar-eu { fill: var(--bar-accent); }
 .bar-label { font-family: "Fira Sans", sans-serif; font-size: 11px; font-weight: 500; fill: var(--text); }
 .line-path { fill: none; stroke: var(--line); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.line-projection { stroke: var(--bar-accent); }
 .area-path { fill: var(--area); stroke: none; }
 .dot { fill: var(--line); stroke: var(--bg); stroke-width: 1.5; }
 .grid-line { stroke: var(--grid); stroke-width: 1; stroke-dasharray: 4 4; }
 .legend-swatch { stroke: none; }
-.legend-teal { fill: var(--bar-fill); }
-.legend-coral { fill: var(--bar-accent); }
+.legend-teal, .legend-country { fill: var(--bar-fill); }
+.legend-coral, .legend-eu { fill: var(--bar-accent); }
 .legend-text { font-family: "Fira Sans", sans-serif; font-size: 12px; fill: var(--text-soft); }
 
 @media (max-width: 1024px) {

@@ -12,17 +12,18 @@
   <style>
     .trend-jumps { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:1.2rem; }
     .trend-jumps a { border:1px solid var(--glass-border); border-radius:999px; padding:.35rem .75rem; text-decoration:none; font-size:.82rem; }
-    .trend-card { margin-bottom:1.35rem; }
+    .trend-card { margin-bottom:1.35rem; scroll-margin-top:8rem; }
     .trend-card h2 { font-size:1.25rem; margin:0 0 .45rem; }
     .trend-card .chart-desc { color:var(--text-soft); margin:0 0 .9rem; }
     .trend-host { width:100%; min-width:0; min-height:180px; overflow-x:clip; }
-    .trend-host svg { display:block; width:100%; max-width:100%; height:auto; margin:0 auto; }
+    .trend-host svg { display:block; width:100%; max-width:100%; height:auto; max-height:max(420px,80vh); margin:0 auto; }
     .trend-host .axis text { fill:var(--text-soft); font:11px "Fira Sans",sans-serif; }
     .trend-host .axis path,.trend-host .axis line { stroke:var(--text-soft); opacity:.45; }
     .trend-host .grid line { stroke:var(--text-soft); opacity:.18; stroke-dasharray:3 4; }
     .trend-host .grid path { display:none; }
     .trend-legend { color:var(--text-soft); font-size:.82rem; margin:.55rem 0 0; }
     .trend-error { color:var(--coral); }
+    @media(max-width:720px){.trend-card{scroll-margin-top:13rem}}
     @media(max-width:620px){.trend-jumps{gap:.35rem}.trend-jumps a{font-size:.75rem}}
   </style>
 </head>
@@ -183,16 +184,16 @@
       var g=svg.append('g').attr('transform','translate('+m.l+','+m.t+')');
       return {el:el,svg:svg,g:g,w:w-m.l-m.r,h:h-m.t-m.b};
     }
-    function axes(g,x,y,w,h,p) {
+    function axes(g,x,y,w,h,p,xFormat) {
       g.append('g').attr('class','grid').call(d3.axisLeft(y).ticks(5).tickSize(-w).tickFormat(''));
-      g.append('g').attr('class','axis').attr('transform','translate(0,'+h+')').call(d3.axisBottom(x));
+      g.append('g').attr('class','axis').attr('transform','translate(0,'+h+')').call(d3.axisBottom(x).tickFormat(xFormat||null));
       g.append('g').attr('class','axis').call(d3.axisLeft(y));
     }
     function lineChart() {
       var p=palette(),m={l:64,r:24,t:18,b:48},c=host('trend-line',820,370,m); if(!c)return;
       var data=[{year:2020,value:269},{year:2023,value:361},{year:2024,value:416},{year:2025,value:485},{year:2030,value:950}];
       var x=d3.scaleLinear().domain([2020,2030]).range([0,c.w]),y=d3.scaleLinear().domain([0,1050]).range([c.h,0]);
-      axes(c.g,x,y,c.w,c.h,p);
+      axes(c.g,x,y,c.w,c.h,p,d3.format('d'));
       c.g.append('text').attr('x',-c.h/2).attr('y',-47).attr('transform','rotate(-90)').attr('text-anchor','middle').attr('fill',p.text).attr('font-size',11).text('Electricity (TWh)');
       var hist=data.slice(0,4),proj=data.slice(3);
       var curve=d3.line().x(function(d){return x(d.year);}).y(function(d){return y(d.value);}).curve(d3.curveMonotoneX);
@@ -238,7 +239,8 @@
       c.g.append('text').attr('x',c.w/2).attr('y',c.h+42).attr('text-anchor','middle').attr('fill',p.text).text('Low-carbon share (%)');
       c.g.append('text').attr('transform','rotate(-90)').attr('x',-c.h/2).attr('y',-45).attr('text-anchor','middle').attr('fill',p.text).text('Fossil share (%)');
       c.g.selectAll('.country').data(profiles).enter().append('circle').attr('cx',d=>x(d.low)).attr('cy',d=>y(d.fossil)).attr('r',5.5).attr('fill',p.teal).attr('stroke',p.heading).attr('stroke-width',1.2).append('title').text(d=>d.country+': low '+d.low.toFixed(1)+'%, fossil '+d.fossil.toFixed(1)+'%');
-      c.g.selectAll('.label').data(profiles).enter().append('text').attr('x',d=>x(d.low)+8).attr('y',d=>y(d.fossil)+4).attr('fill',p.text).attr('font-size',10).text(d=>d.country);
+      var labelLeft=['Italy','Sweden']; // these labels would otherwise collide with a neighbouring point
+      c.g.selectAll('.label').data(profiles).enter().append('text').attr('x',d=>x(d.low)+(labelLeft.includes(d.country)?-8:8)).attr('text-anchor',d=>labelLeft.includes(d.country)?'end':'start').attr('y',d=>y(d.fossil)+4).attr('fill',p.text).attr('font-size',10).text(d=>d.country);
     }
     function ridgePlot() {
       var p=palette(),m={l:80,r:20,t:20,b:40},c=host('trend-ridgeline',820,380,m); if(!c)return;
@@ -298,5 +300,6 @@
     window.addEventListener('resize',redraw);
   })();
   </script>
+  <script src="../js/theme-restore.js" defer></script>
 </body>
 </html>

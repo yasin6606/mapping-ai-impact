@@ -135,8 +135,8 @@
 }
 .region-info h3 { margin: .25rem 0; }
 .region-info p:not(.eyebrow) { color: var(--text-soft); }
-.region-info .region-summary { color: var(--text); margin: .35rem 0 .9rem; }
-.region-value { color: var(--mint); font-family: "Roboto Slab", Georgia, serif; font-size: 1.45rem; font-weight: 600; margin: .15rem 0; }
+.region-info p.region-summary { color: var(--text); margin: .35rem 0 .9rem; }
+.region-info p.region-value { color: var(--mint); font-family: "Roboto Slab", Georgia, serif; font-size: 1.45rem; font-weight: 600; margin: .15rem 0; }
 .region-fact-grid { display: grid; gap: .9rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .region-fact-label { color: var(--mint); font-size: .73rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .region-fact-grid p { font-size: .88rem; margin: .25rem 0 0; }

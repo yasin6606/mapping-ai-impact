@@ -56,7 +56,7 @@
 @media (max-width: 720px) {
   .comparison-reading { grid-template-columns: 1fr; gap: .7rem; }
   .waffle-layout { grid-template-columns: 1fr; gap: 1rem; max-width: 330px; }
-  .comparison-card { scroll-margin-top: 12rem; }
+  .comparison-card { scroll-margin-top: 13rem; }
 }
 @media print {
   .comparison-page .site-header, .comparison-control, .comparison-jumps { display: none; }

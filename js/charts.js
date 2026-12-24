@@ -62,7 +62,7 @@
     g.append('path').datum(hist).attr('class', 'area-path').attr('d', area).attr('fill', c.area);
     g.append('path').datum(hist).attr('class', 'line-path').attr('d', line).attr('fill', 'none').attr('stroke', c.teal).attr('stroke-width', 2.6);
     if (proj.length > 1) {
-      g.append('path').datum(proj).attr('class', 'line-path').attr('d', line)
+      g.append('path').datum(proj).attr('class', 'line-path line-projection').attr('d', line)
         .attr('fill', 'none').attr('stroke', c.coral).attr('stroke-width', 2.4).attr('stroke-dasharray', '6 4');
     }
 
@@ -135,7 +135,7 @@
     g.select('.domain').remove();
 
     g.selectAll('.bar').data(data).enter().append('rect')
-      .attr('class', 'bar')
+      .attr('class', function (d) { return d.accent ? 'bar bar-accent' : 'bar'; })
       .attr('x', function (d) { return x(d.name); })
       .attr('width', x.bandwidth())
       .attr('y', function (d) { return y(d.twh); })

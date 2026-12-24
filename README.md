@@ -40,6 +40,7 @@ css/
 js/
   charts.js                   ← reusable D3 chart helpers
   world-map.js                ← world map interactions
+  theme-restore.js            ← keeps the theme in sync after back navigation
 comparison.js                 ← comparisons page interactions
 pages/
   world-map.html              ← global data-centre electricity and regional map

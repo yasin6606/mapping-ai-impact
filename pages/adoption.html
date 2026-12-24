@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -23,16 +23,20 @@
           <span class="brand-sub">Università di Genova</span>
         </div>
       </div>
-      <nav class="main-nav" aria-label="Main">
-        <ul>
-          <li><a href="../index.html">Home</a></li>
-          <li><a href="adoption.html" class="active">Adoption</a></li>
-          <li><a href="investment.html">Investment</a></li>
-          <li><a href="research.html">Research</a></li>
-        </ul>
-      </nav>
+      <div class="header-actions">
+        <nav class="main-nav" aria-label="Main">
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="adoption.html" class="active">Adoption</a></li>
+            <li><a href="investment.html">Investment</a></li>
+            <li><a href="research.html">Research</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Toggle theme">◐</button>
+      </div>
     </div>
   </header>
+  <button class="theme-toggle-fixed" type="button" aria-label="Toggle theme">◐</button>
 
   <main>
     <section class="hero">
@@ -97,9 +101,9 @@
             <text class="bar-label" x="589" y="219" text-anchor="middle">20.0</text>
             <text class="tick-label" x="589" y="340" text-anchor="middle">EU</text>
 
-            <rect class="bar" x="630" y="296" width="40" height="24"/>
-            <text class="bar-label" x="650" y="288" text-anchor="middle">5.2</text>
-            <text class="tick-label" x="650" y="340" text-anchor="middle">RO</text>
+            <rect class="bar" x="630" y="296" width="48" height="24"/>
+            <text class="bar-label" x="654" y="288" text-anchor="middle">5.2</text>
+            <text class="tick-label" x="654" y="340" text-anchor="middle">RO</text>
 
             <rect class="legend-swatch legend-country" x="110" y="360" width="14" height="14"/>
             <text class="legend-text" x="130" y="371">Country</text>
@@ -124,5 +128,9 @@
       <p>© 2026 Group Insights · Yasin, Bahareh, Pantea & Ferdaws · Università di Genova</p>
     </div>
   </footer>
+  <script>
+  (function(){var root=document.documentElement,key='insights-theme',s=null;try{s=localStorage.getItem(key);}catch(_){}if(s==='light'||s==='dark')root.setAttribute('data-theme',s);function sync(){var t=root.getAttribute('data-theme')||'dark',label=t==='dark'?'☀':'☾';document.querySelectorAll('.theme-toggle,.theme-toggle-fixed').forEach(function(b){b.textContent=label;});}sync();function toggle(){var n=(root.getAttribute('data-theme')||'dark')==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem(key,n);}catch(_){}sync();}document.querySelectorAll('.theme-toggle,.theme-toggle-fixed').forEach(function(b){b.addEventListener('click',toggle);});})();
+  </script>
+  <script src="../js/theme-restore.js" defer></script>
 </body>
 </html>
