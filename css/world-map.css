@@ -194,8 +194,16 @@
 .world-map-page .chart-note { margin-top: .9rem; }
 .world-map-page .highlight-box h2 { margin-top: 0; }
 .world-map-page .highlight-box p { margin-bottom: 0; }
+@media (max-width: 1200px) {
+  .trend-card { grid-template-columns: 1fr; }
+}
 @media (max-width: 760px) {
   .region-details-grid, .region-fact-grid, .trend-card { grid-template-columns: 1fr; }
+}
+@media screen and (max-width: 960px) {
+  .map-scroll, .trend-scroll { overflow-x: auto; }
+  .world-map { max-width: none; min-width: 900px; }
+  .global-trend { max-width: none; min-width: 780px; }
 }
 @media print {
   .world-map-page .site-header, .theme-toggle-fixed, .year-control { display: none; }
